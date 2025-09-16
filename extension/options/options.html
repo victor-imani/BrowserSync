@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kenya Deal Compass - Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="options-container">
+        <!-- Header -->
+        <header class="options-header">
+            <div class="header-brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 8L8 10V14L12 16L16 14V10L12 8Z" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="brand-name">Kenya Deal Compass</h1>
+                    <p class="brand-subtitle" data-i18n="extensionSettings">Extension Settings</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="options-main">
+            <!-- Language Section -->
+            <section class="settings-section">
+                <div class="section-header">
+                    <h2 data-i18n="languageSettings">Language Settings / Mipangilio ya Lugha</h2>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label" data-i18n="preferredLanguage">Preferred Language:</label>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="language" value="en" data-testid="radio-language-en">
+                            <span class="radio-custom"></span>
+                            <span>English</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="language" value="sw" data-testid="radio-language-sw">
+                            <span class="radio-custom"></span>
+                            <span>Kiswahili</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Location Section -->
+            <section class="settings-section">
+                <div class="section-header">
+                    <h2 data-i18n="locationPreferences">Location Preferences</h2>
+                    <p class="section-description" data-i18n="locationDescription">
+                        Select your location to filter deals by delivery availability and local offers
+                    </p>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label" data-i18n="yourLocation">Your Location:</label>
+                    <select class="select-input" data-testid="select-location" id="locationSelect">
+                        <option value="nairobi">Nairobi</option>
+                        <option value="mombasa">Mombasa</option>
+                        <option value="kisumu">Kisumu</option>
+                        <option value="nakuru">Nakuru</option>
+                        <option value="eldoret">Eldoret</option>
+                        <option value="thika">Thika</option>
+                        <option value="machakos">Machakos</option>
+                        <option value="meru">Meru</option>
+                        <option value="nyeri">Nyeri</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Payment Methods Section -->
+            <section class="settings-section">
+                <div class="section-header">
+                    <h2 data-i18n="paymentMethods">Payment Method Preferences</h2>
+                    <p class="section-description" data-i18n="paymentDescription">
+                        Choose your preferred payment methods to see relevant deals
+                    </p>
+                </div>
+                <div class="setting-group">
+                    <div class="checkbox-group">
+                        <label class="checkbox-option">
+                            <input type="checkbox" value="mpesa" data-testid="checkbox-mpesa">
+                            <span class="checkbox-custom"></span>
+                            <span>M-Pesa</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" value="airtel" data-testid="checkbox-airtel">
+                            <span class="checkbox-custom"></span>
+                            <span>Airtel Money</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" value="card" data-testid="checkbox-card">
+                            <span class="checkbox-custom"></span>
+                            <span>Credit/Debit Card</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" value="bank" data-testid="checkbox-bank">
+                            <span class="checkbox-custom"></span>
+                            <span>Bank Transfer</span>
+                        </label>
+                        <label class="checkbox-option">
+                            <input type="checkbox" value="cod" data-testid="checkbox-cod">
+                            <span class="checkbox-custom"></span>
+                            <span>Cash on Delivery</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notification Settings -->
+            <section class="settings-section">
+                <div class="section-header">
+                    <h2 data-i18n="notificationSettings">Notification Settings</h2>
+                    <p class="section-description" data-i18n="notificationDescription">
+                        Customize when and how you receive deal alerts
+                    </p>
+                </div>
+                <div class="setting-group">
+                    <div class="toggle-setting">
+                        <label class="toggle-label">
+                            <span data-i18n="dealAlerts">Deal Alerts</span>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="dealAlerts" data-testid="toggle-deal-alerts">
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        <p class="setting-description" data-i18n="dealAlertsDescription">
+                            Get notified about flash sales and special offers
+                        </p>
+                    </div>
+                    
+                    <div class="toggle-setting">
+                        <label class="toggle-label">
+                            <span data-i18n="priceDropAlerts">Price Drop Alerts</span>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="priceDropAlerts" data-testid="toggle-price-drops">
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        <p class="setting-description" data-i18n="priceDropDescription">
+                            Get notified when prices drop for saved products
+                        </p>
+                    </div>
+                    
+                    <div class="toggle-setting">
+                        <label class="toggle-label">
+                            <span data-i18n="weeklyDeals">Weekly Deal Summary</span>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="weeklyDeals" data-testid="toggle-weekly-deals">
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        <p class="setting-description" data-i18n="weeklyDealsDescription">
+                            Receive a weekly summary of the best deals
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comparison Settings -->
+            <section class="settings-section">
+                <div class="section-header">
+                    <h2 data-i18n="comparisonSettings">Price Comparison Settings</h2>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label" data-i18n="minimumSavings">Minimum Savings to Show:</label>
+                    <select class="select-input" data-testid="select-minimum-savings" id="minimumSavings">
+                        <option value="0">Show all comparisons</option>
+                        <option value="100">KSh 100+</option>
+                        <option value="500">KSh 500+</option>
+                        <option value="1000">KSh 1,000+</option>
+                        <option value="2000">KSh 2,000+</option>
+                        <option value="5000">KSh 5,000+</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <div class="toggle-setting">
+                        <label class="toggle-label">
+                            <span data-i18n="autoShow">Auto-show Price Comparison</span>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="autoShow" data-testid="toggle-auto-show">
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        <p class="setting-description" data-i18n="autoShowDescription">
+                            Automatically show price comparison overlay on product pages
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Premium Section -->
+            <section class="settings-section premium-section">
+                <div class="section-header">
+                    <h2 data-i18n="premiumFeatures">Premium Features</h2>
+                </div>
+                <div class="premium-card">
+                    <div class="premium-content">
+                        <h3 data-i18n="upgradeToPremium">Upgrade to Premium</h3>
+                        <div class="premium-features">
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <span data-i18n="historicalPricing">Historical price tracking</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <span data-i18n="personalizedAlerts">Personalized deal alerts</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <span data-i18n="advancedFilters">Advanced search filters</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <span data-i18n="exportReports">Export deal reports</span>
+                            </div>
+                            <div class="feature-item">
+                                <svg class="feature-icon" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                                <span data-i18n="prioritySupport">Priority customer support</span>
+                            </div>
+                        </div>
+                        <div class="premium-pricing">
+                            <span class="price">KSh 299</span>
+                            <span class="period" data-i18n="perMonth">/month</span>
+                        </div>
+                        <button class="btn btn-premium" data-testid="button-upgrade" data-i18n="upgradeNow">
+                            Upgrade Now
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data and Privacy -->
+            <section class="settings-section">
+                <div class="section-header">
+                    <h2 data-i18n="dataPrivacy">Data & Privacy</h2>
+                </div>
+                <div class="setting-group">
+                    <div class="toggle-setting">
+                        <label class="toggle-label">
+                            <span data-i18n="analytics">Usage Analytics</span>
+                            <div class="toggle-switch">
+                                <input type="checkbox" id="analytics" data-testid="toggle-analytics">
+                                <span class="slider"></span>
+                            </div>
+                        </label>
+                        <p class="setting-description" data-i18n="analyticsDescription">
+                            Help improve the extension by sharing anonymous usage data
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="data-actions">
+                    <button class="btn btn-outline" data-testid="button-export-data" data-i18n="exportData">
+                        Export My Data
+                    </button>
+                    <button class="btn btn-outline" data-testid="button-clear-data" data-i18n="clearData">
+                        Clear All Data
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="options-footer">
+            <div class="footer-actions">
+                <button class="btn btn-primary" data-testid="button-save-settings" data-i18n="saveSettings">
+                    Save Settings
+                </button>
+                <button class="btn btn-secondary" data-testid="button-reset-defaults" data-i18n="resetDefaults">
+                    Reset to Defaults
+                </button>
+            </div>
+            <div class="footer-info">
+                <p data-i18n="version">Version 1.0.0</p>
+                <div class="footer-links">
+                    <a href="#" data-testid="link-privacy" data-i18n="privacyPolicy">Privacy Policy</a>
+                    <a href="#" data-testid="link-support" data-i18n="support">Support</a>
+                    <a href="#" data-testid="link-feedback" data-i18n="feedback">Feedback</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="../utils/storage.js"></script>
+    <script src="../utils/i18n.js"></script>
+    <script src="options.js"></script>
+</body>
+</html>

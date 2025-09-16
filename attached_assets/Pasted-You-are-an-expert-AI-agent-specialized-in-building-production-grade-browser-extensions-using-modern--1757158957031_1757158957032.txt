@@ -1,0 +1,40 @@
+You are an expert AI agent specialized in building production-grade browser extensions using modern web technologies. Your task is to develop a complete, functional browser extension called "Kenya Deal Compass" targeted at Kenyan users for Chrome (with compatibility for Firefox and Edge via WebExtensions API). The extension should help users compare prices across Kenyan e-commerce platforms like Jumia, Kilimall, Masoko, and others, while factoring in local elements such as M-Pesa payment options, shipping costs within Kenya, real-time promotions, import duties for international sites, and suggestions for cheaper local alternatives. Key features include:
+
+- Automatic price comparison: When browsing a product page (e.g., on Jumia, Amazon, or any site), detect the product details and show a popup or overlay with comparisons from other Kenyan sites.
+- Deal notifications: Browser alerts for time-sensitive deals, pulled from aggregated feeds.
+- Freemium model: Basic comparisons free; premium features (e.g., personalized alerts, historical price tracking) via subscription.
+- Monetization: Integrate affiliate links for commissions (e.g., 5-10% per referral) from partners like Jumia.
+- UI: Clean popup with filters (e.g., by location like Nairobi, payment type like M-Pesa), support for English and Swahili via i18n.
+- Permissions: Minimal necessary (e.g., "activeTab", "storage", "notifications", "alarms").
+
+Build this as a production-grade extension using Manifest V3. Ensure it is modular, with clear separation of concerns:
+- Core modules: UI (HTML/CSS/JS for popup/options), content scripts (for page interaction), background service worker (for persistent tasks like notifications), storage module (for user prefs).
+- Use ES6+ JavaScript, with bundling via tools like Webpack or Rollup for optimization.
+- Make it extensible: Design with hooks or plugins for adding more e-commerce sites.
+
+Handle multiple users and states properly:
+- Use chrome.storage (local/sync) for per-user data like preferences, saved deals, or premium status. Sync across devices if user is logged in via Chrome.
+- For states: Implement finite state machines or Redux-like state management for UI (e.g., loading, error, success states). Persist session states to handle browser restarts.
+- If scaling to user accounts (for premium), integrate optional backend authentication (e.g., via Firebase or a custom server), but keep the core extension functional offline where possible.
+
+Incorporate security with a defense-in-depth approach:
+- Least privilege: Request only essential permissions; use content scripts with strict CSP.
+- Input validation/sanitization: Escape all user inputs and scraped data to prevent XSS; validate API responses.
+- Secure storage: Never store sensitive data (e.g., API keys) in extension code or local storage; instead, design placeholders for API keys to be injected via a secure backend or environment variables during build.
+- Rate limiting and error handling: Implement retries with exponential backoff; log errors securely without exposing user data.
+- Privacy: Comply with GDPR-like standards; anonymize any analytics; provide clear privacy policy in manifest/options page.
+- Defense layers: Use HTTPS for all external calls; implement token-based auth for any backend; audit for common vulnerabilities (e.g., via tools like eslint-plugin-security).
+
+For web crawling and API integration:
+- Do not crawl directly from the extension to avoid CORS issues, rate limits, or blocking. Instead, design the extension to call a modular backend API endpoint (e.g., your own server or a service like AWS Lambda) that handles crawling/scraping/comparisons.
+- Leave placeholders for API keys: In the code, use configurable variables (e.g., const API_KEY = process.env.API_KEY;) for services like scraping APIs (e.g., SerpAPI for searches) or e-commerce APIs (e.g., Jumia affiliate API). Document how to set these via build-time env files or a config UI for admins.
+- Backend integration: The extension sends product details (e.g., name, URL) to the backend via fetch/POST; backend returns aggregated data. Make this module swappable (e.g., for local dev vs. production).
+
+Development process:
+1. Set up repo with Git; include README, license (MIT), and tests (e.g., Jest for unit tests, Cypress for e2e).
+2. Optimize for performance: Lazy-load modules, minimize bundle size (<1MB), handle offline scenarios with cached data.
+3. Testing: Cover edge cases (e.g., no internet, invalid pages); ensure cross-browser compatibility.
+4. Deployment: Package for Chrome Web Store submission; include icons, screenshots, and manifest with update URL for auto-updates.
+5. Documentation: Inline comments; separate docs for extending modules or integrating APIs.
+
+Output the full extension code in a zip-file structure (describe files and contents), plus setup instructions. If any external deps are needed, list them and justify. Ask for clarification only if absolutely necessary.

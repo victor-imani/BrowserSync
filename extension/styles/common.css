@@ -1,0 +1,575 @@
+/* Common styles for Kenya Deal Compass extension */
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(220 13% 20%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(220 13% 20%);
+  --primary: hsl(15 100% 60%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(145 30% 25%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(210 40% 96%);
+  --muted-foreground: hsl(215 16% 47%);
+  --accent: hsl(211 100% 50%);
+  --accent-foreground: hsl(0 0% 100%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(214 32% 91%);
+  --input: hsl(214 32% 91%);
+  --ring: hsl(15 100% 60%);
+  --radius: 8px;
+  --success: hsl(142 76% 36%);
+  --success-foreground: hsl(0 0% 100%);
+  --warning: hsl(38 92% 50%);
+  --warning-foreground: hsl(0 0% 100%);
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Base styles for extension components */
+.deal-compass-overlay-container {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--foreground);
+  z-index: 2147483647;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 360px;
+  max-width: calc(100vw - 40px);
+}
+
+.deal-compass-overlay-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  overflow: hidden;
+}
+
+/* Header styles */
+.deal-compass-overlay-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+
+.deal-compass-overlay-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.deal-compass-logo-container {
+  width: 32px;
+  height: 32px;
+  background: var(--primary);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-foreground);
+}
+
+.deal-compass-logo-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.deal-compass-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.deal-compass-brand-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--foreground);
+  line-height: 1.2;
+}
+
+.deal-compass-brand-subtitle {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.2;
+}
+
+.deal-compass-overlay-close {
+  background: none;
+  border: none;
+  padding: 6px;
+  border-radius: 4px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.deal-compass-overlay-close:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.deal-compass-overlay-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Status alert styles */
+.deal-compass-status-alert {
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.deal-compass-status-alert.deal-compass-success {
+  background: linear-gradient(135deg, hsl(142 76% 36% / 0.1), hsl(142 76% 30% / 0.1));
+  border-left: 4px solid var(--success);
+}
+
+.deal-compass-status-alert.deal-compass-info {
+  background: linear-gradient(135deg, hsl(211 100% 50% / 0.1), hsl(211 100% 45% / 0.1));
+  border-left: 4px solid var(--accent);
+}
+
+.deal-compass-status-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.deal-compass-success .deal-compass-status-icon {
+  color: var(--success);
+}
+
+.deal-compass-info .deal-compass-status-icon {
+  color: var(--accent);
+}
+
+.deal-compass-status-content {
+  flex: 1;
+}
+
+.deal-compass-status-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.deal-compass-success .deal-compass-status-title {
+  color: var(--success);
+}
+
+.deal-compass-info .deal-compass-status-title {
+  color: var(--accent);
+}
+
+.deal-compass-status-message {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  line-height: 1.4;
+}
+
+/* Comparison section styles */
+.deal-compass-comparison-section {
+  padding: 16px;
+}
+
+.deal-compass-comparison-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.deal-compass-chart-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--primary);
+}
+
+.deal-compass-price-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.deal-compass-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.deal-compass-price-label {
+  color: var(--muted-foreground);
+}
+
+.deal-compass-price-value {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.deal-compass-best-price {
+  color: var(--success);
+}
+
+.deal-compass-savings-row {
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+.deal-compass-savings-value {
+  color: var(--success);
+  font-weight: 700;
+}
+
+/* Features styles */
+.deal-compass-deal-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.deal-compass-feature {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+  padding: 4px 8px;
+  background: var(--muted);
+  border-radius: 12px;
+}
+
+.deal-compass-feature-icon {
+  width: 12px;
+  height: 12px;
+  color: var(--success);
+}
+
+/* Action buttons */
+.deal-compass-actions {
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.deal-compass-secondary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.deal-compass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.deal-compass-btn-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.deal-compass-btn-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.deal-compass-btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.deal-compass-btn-secondary {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.deal-compass-btn-secondary:hover {
+  background: var(--border);
+  color: var(--foreground);
+}
+
+/* Floating overlay positioning and animations */
+.deal-compass-floating-overlay {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  width: 320px;
+  max-width: calc(100vw - 40px);
+  animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.deal-compass-floating-overlay.exiting {
+  animation: slideOutRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Card styles for main overlay */
+.deal-compass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.deal-compass-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--card);
+}
+
+.deal-compass-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.deal-compass-logo svg {
+  width: 20px;
+  height: 20px;
+  color: var(--primary);
+}
+
+.deal-compass-close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.deal-compass-close:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+/* Alert styles */
+.deal-compass-alert {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.deal-compass-alert.deal-compass-success {
+  background: linear-gradient(135deg, hsl(142 76% 36% / 0.1), hsl(142 76% 30% / 0.1));
+  border: 1px solid hsl(142 76% 36% / 0.2);
+  color: var(--success);
+}
+
+.deal-compass-alert.deal-compass-info {
+  background: linear-gradient(135deg, hsl(211 100% 50% / 0.1), hsl(211 100% 45% / 0.1));
+  border: 1px solid hsl(211 100% 50% / 0.2);
+  color: var(--accent);
+}
+
+.deal-compass-alert-content strong {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.deal-compass-savings {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* Comparison styles */
+.deal-compass-comparison {
+  padding: 0 16px 16px;
+}
+
+.deal-compass-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.deal-compass-label {
+  color: var(--muted-foreground);
+}
+
+.deal-compass-price {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.deal-compass-price.deal-compass-best {
+  color: var(--success);
+}
+
+.deal-compass-savings-amount {
+  color: var(--success);
+  font-weight: 700;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .deal-compass-overlay-container,
+  .deal-compass-floating-overlay {
+    left: 10px;
+    right: 10px;
+    top: 10px;
+    width: auto;
+    max-width: none;
+  }
+  
+  .deal-compass-secondary-actions {
+    grid-template-columns: 1fr;
+  }
+  
+  .deal-compass-btn {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
+
+/* Temporary message styles */
+.deal-compass-temp-message {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--success);
+  color: var(--success-foreground);
+  padding: 12px 24px;
+  border-radius: var(--radius);
+  z-index: 2147483648;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+  animation: fadeInOut 3s ease-in-out;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+  10%, 90% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: hsl(220 13% 7%);
+    --foreground: hsl(210 40% 98%);
+    --card: hsl(220 13% 10%);
+    --card-foreground: hsl(210 40% 98%);
+    --muted: hsl(220 13% 14%);
+    --muted-foreground: hsl(215 20.2% 65.1%);
+    --border: hsl(215 27.9% 16.9%);
+    --input: hsl(215 27.9% 16.9%);
+  }
+  
+  .deal-compass-card {
+    background: rgba(30, 35, 42, 0.95);
+  }
+  
+  .deal-compass-overlay-card {
+    background: var(--card);
+  }
+}
+
+/* Accessibility improvements */
+.deal-compass-btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.deal-compass-overlay-close:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .deal-compass-overlay-card {
+    border-width: 2px;
+  }
+  
+  .deal-compass-btn {
+    border: 1px solid currentColor;
+  }
+  
+  .deal-compass-alert {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .deal-compass-floating-overlay {
+    animation: none;
+  }
+  
+  .deal-compass-btn {
+    transition: none;
+  }
+  
+  .deal-compass-temp-message {
+    animation: none;
+  }
+}

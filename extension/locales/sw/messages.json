@@ -1,0 +1,263 @@
+{
+  "extensionName": {
+    "message": "Kenya Deal Compass"
+  },
+  "extensionDescription": {
+    "message": "Linganisha bei katika mitandao ya biashara ya Kenya na utumaji wa M-Pesa na arifa za mauzo"
+  },
+  "priceComparison": {
+    "message": "Ulinganisho wa Bei"
+  },
+  "productDetected": {
+    "message": "Bidhaa Imepatikana"
+  },
+  "noProductDetected": {
+    "message": "Hakuna Bidhaa Iliyopatikana"
+  },
+  "noProductMessage": {
+    "message": "Tembelea ukurasa wa bidhaa kwenye Jumia, Kilimall, au Masoko ili kuona ulinganisho wa bei."
+  },
+  "checking": {
+    "message": "Inakagua bei..."
+  },
+  "betterDealFound": {
+    "message": "Ofa Bora Imepatikana!"
+  },
+  "pricesChecked": {
+    "message": "Bei Zimekaguliwa"
+  },
+  "currentPriceCompetitive": {
+    "message": "Bei ya sasa ni ya ushindani"
+  },
+  "save": {
+    "message": "Okoa"
+  },
+  "at": {
+    "message": "kwenye"
+  },
+  "currentSite": {
+    "message": "Tovuti ya Sasa"
+  },
+  "bestPrice": {
+    "message": "Bei Bora"
+  },
+  "yourSavings": {
+    "message": "Unacho Okoa"
+  },
+  "viewAllPrices": {
+    "message": "Ona Bei Zote"
+  },
+  "setPriceAlert": {
+    "message": "Weka Onyo la Bei"
+  },
+  "viewBestDeal": {
+    "message": "Ona Ofa Bora"
+  },
+  "setAlert": {
+    "message": "Weka Onyo"
+  },
+  "saveDeal": {
+    "message": "Hifadhi Ofa"
+  },
+  "recentDeals": {
+    "message": "Mauzo ya Hivi Karibuni"
+  },
+  "markAllRead": {
+    "message": "Weka Yote Kama Yamesomwa"
+  },
+  "preferences": {
+    "message": "Mapendeleo"
+  },
+  "refresh": {
+    "message": "Onyesha Upya"
+  },
+  "alertSaved": {
+    "message": "Onyo la bei limehifadhiwa kwa ufanisi!"
+  },
+  "dealSaved": {
+    "message": "Ofa imehifadhiwa kwa ufanisi!"
+  },
+  "justNow": {
+    "message": "Sasa hivi"
+  },
+  
+  "extensionSettings": {
+    "message": "Mipangilio ya Kiendelezi"
+  },
+  "languageSettings": {
+    "message": "Mipangilio ya Lugha / Language Settings"
+  },
+  "preferredLanguage": {
+    "message": "Lugha Unayopendelea"
+  },
+  "locationPreferences": {
+    "message": "Mapendeleo ya Mahali"
+  },
+  "locationDescription": {
+    "message": "Chagua mahali pako ili kuchuja mauzo kwa upatikanaji wa utoaji na matoleo ya ndani"
+  },
+  "yourLocation": {
+    "message": "Mahali Pako"
+  },
+  "paymentMethods": {
+    "message": "Mapendeleo ya Njia za Malipo"
+  },
+  "paymentDescription": {
+    "message": "Chagua njia zako za malipo unazopenda ili kuona mauzo yanayofaa"
+  },
+  "notificationSettings": {
+    "message": "Mipangilio ya Arifa"
+  },
+  "notificationDescription": {
+    "message": "Badilisha wakati na jinsi unavyopokea arifa za mauzo"
+  },
+  "dealAlerts": {
+    "message": "Arifa za Mauzo"
+  },
+  "dealAlertsDescription": {
+    "message": "Pata arifa kuhusu mauzo ya haraka na matoleo maalum"
+  },
+  "priceDropAlerts": {
+    "message": "Arifa za Kushuka kwa Bei"
+  },
+  "priceDropDescription": {
+    "message": "Pata arifa wakati bei zinashuka kwa bidhaa ulizohifadhi"
+  },
+  "weeklyDeals": {
+    "message": "Muhtasari wa Mauzo ya Kila Wiki"
+  },
+  "weeklyDealsDescription": {
+    "message": "Pokea muhtasari wa kila wiki wa mauzo bora"
+  },
+  "comparisonSettings": {
+    "message": "Mipangilio ya Ulinganisho wa Bei"
+  },
+  "minimumSavings": {
+    "message": "Kiwango cha Chini cha Uokoaji cha Kuonyesha"
+  },
+  "autoShow": {
+    "message": "Onyesha Ulinganisho wa Bei Otomatiki"
+  },
+  "autoShowDescription": {
+    "message": "Onyesha otomatiki ulinganisho wa bei kwenye kurasa za bidhaa"
+  },
+  "premiumFeatures": {
+    "message": "Vipengele vya Wastani wa Juu"
+  },
+  "upgradeToPremium": {
+    "message": "Pandisha hadi Wastani wa Juu"
+  },
+  "historicalPricing": {
+    "message": "Ufuatiliaji wa bei za kihistoria"
+  },
+  "personalizedAlerts": {
+    "message": "Arifa za kibinafsi za mauzo"
+  },
+  "advancedFilters": {
+    "message": "Vichungi vya hali ya juu vya utafutaji"
+  },
+  "exportReports": {
+    "message": "Hamisha ripoti za mauzo"
+  },
+  "prioritySupport": {
+    "message": "Msaada wa kipaumbele wa wateja"
+  },
+  "perMonth": {
+    "message": "/mwezi"
+  },
+  "upgradeNow": {
+    "message": "Pandisha Sasa"
+  },
+  "dataPrivacy": {
+    "message": "Data na Faragha"
+  },
+  "analytics": {
+    "message": "Takwimu za Matumizi"
+  },
+  "analyticsDescription": {
+    "message": "Saidia kuboresha kiendelezi kwa kushiriki data ya matumizi bila kutaja majina"
+  },
+  "exportData": {
+    "message": "Hamisha Data Yangu"
+  },
+  "clearData": {
+    "message": "Futa Data Yote"
+  },
+  "saveSettings": {
+    "message": "Hifadhi Mipangilio"
+  },
+  "resetDefaults": {
+    "message": "Rudisha kwa Chaguo-msingi"
+  },
+  "version": {
+    "message": "Toleo 1.0.0"
+  },
+  "privacyPolicy": {
+    "message": "Sera ya Faragha"
+  },
+  "support": {
+    "message": "Msaada"
+  },
+  "feedback": {
+    "message": "Maoni"
+  },
+  "confirmReset": {
+    "message": "Una uhakika unataka kurudisha mipangilio yote kwa chaguo-msingi? Hii haiwezi kutendeka nyuma."
+  },
+  "confirmClearData": {
+    "message": "Una uhakika unataka kufuta data yote? Hii haiwezi kutendeka nyuma."
+  },
+  
+  "flashSale": {
+    "message": "Uuzaji wa Haraka"
+  },
+  "priceDrop": {
+    "message": "Kushuka kwa Bei"
+  },
+  "newDeal": {
+    "message": "Ofa Mpya"
+  },
+  "limitedTime": {
+    "message": "Muda Mdogo"
+  },
+  "freeDelivery": {
+    "message": "Utoaji Bure"
+  },
+  "mpesaAvailable": {
+    "message": "M-Pesa Inapatikana"
+  },
+  "cardPayment": {
+    "message": "Malipo ya Kadi"
+  },
+  "limitedStock": {
+    "message": "Hisa Finyu"
+  },
+  "bestDeal": {
+    "message": "Ofa Bora"
+  },
+  
+  "error": {
+    "message": "Hitilafu"
+  },
+  "success": {
+    "message": "Mafanikio"
+  },
+  "loading": {
+    "message": "Inapakia..."
+  },
+  "retry": {
+    "message": "Jaribu Tena"
+  },
+  "cancel": {
+    "message": "Ghairi"
+  },
+  "ok": {
+    "message": "Sawa"
+  },
+  "yes": {
+    "message": "Ndiyo"
+  },
+  "no": {
+    "message": "Hapana"
+  }
+}

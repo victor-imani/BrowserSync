@@ -1,0 +1,32 @@
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="compass-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff6b35;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f7931e;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Outer compass ring -->
+  <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" 
+        stroke="url(#compass-gradient)" 
+        stroke-width="2" 
+        stroke-linejoin="round" 
+        fill="none"/>
+  
+  <!-- Inner compass -->
+  <path d="M12 8L8 10V14L12 16L16 14V10L12 8Z" 
+        stroke="url(#compass-gradient)" 
+        stroke-width="2" 
+        stroke-linejoin="round" 
+        fill="url(#compass-gradient)" 
+        fill-opacity="0.2"/>
+  
+  <!-- Center point -->
+  <circle cx="12" cy="12" r="1.5" fill="url(#compass-gradient)"/>
+  
+  <!-- Direction indicator -->
+  <path d="M12 6L12 8M12 16L12 18" 
+        stroke="url(#compass-gradient)" 
+        stroke-width="1.5" 
+        stroke-linecap="round"/>
+</svg>

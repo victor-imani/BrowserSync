@@ -1,0 +1,474 @@
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+116
+117
+118
+119
+120
+121
+122
+123
+124
+125
+126
+127
+128
+129
+130
+131
+132
+133
+134
+135
+136
+137
+138
+139
+140
+141
+142
+143
+144
+145
+146
+147
+148
+149
+150
+151
+152
+153
+154
+155
+156
+157
+158
+159
+160
+161
+162
+163
+164
+165
+166
+167
+168
+169
+170
+171
+172
+173
+174
+175
+176
+177
+178
+179
+180
+181
+182
+183
+184
+185
+186
+187
+188
+189
+190
+191
+192
+193
+194
+195
+196
+197
+198
+199
+200
+201
+202
+203
+204
+205
+206
+207
+208
+209
+210
+211
+212
+213
+214
+215
+216
+217
+218
+219
+220
+221
+222
+223
+224
+225
+226
+227
+228
+229
+230
+231
+232
+233
+234
+235
+236
+237
+// API client utility for Kenya Deal Compass extension
+export class ApiClient {
+  constructor() {
+    this.baseUrl = process.env.API_BASE_URL || 'http://localhost:5000';
+    this.timeout = 30000; // 30 seconds
+    this.retryAttempts = 3;
+    this.retryDelay = 1000; // 1 second
+  }
+
+  // Generic request method with retry logic
+  async request(endpoint, options = {}) {
+    const url = `${this.baseUrl}${endpoint}`;
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': 'Kenya Deal Compass Extension/1.0.0',
+        ...options.headers
+      },
+      ...options
+    };
+
+    // Add API key if available
+    const apiKey = process.env.API_KEY || process.env.DEAL_COMPASS_API_KEY;
+    if (apiKey) {
+      requestOptions.headers['Authorization'] = `Bearer ${apiKey}`;
+    }
+
+    let lastError;
+    
+    for (let attempt = 1; attempt <= this.retryAttempts; attempt++) {
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), this.timeout);
+        
+        requestOptions.signal = controller.signal;
+        
+        const response = await fetch(url, requestOptions);
+        clearTimeout(timeoutId);
+        
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        const data = await response.json();
+        return { success: true, data };
+        
+      } catch (error) {
+        lastError = error;
+        console.warn(`API request attempt ${attempt} failed:`, error.message);
+        
+        // Don't retry on certain errors
+        if (error.name === 'AbortError' || 
+            (error.message.includes('HTTP 4') && !error.message.includes('429'))) {
+          break;
+        }
+        
+        // Wait before retrying
+        if (attempt < this.retryAttempts) {
+          await this.delay(this.retryDelay * attempt);
+        }
+      }
+    }
+    
+    return { 
+      success: false, 
+      error: lastError?.message || 'Request failed',
+      details: lastError
+    };
+  }
+
+  // Convenience methods
+  async get(endpoint, params = {}) {
+    const url = new URL(`${this.baseUrl}${endpoint}`);
+    Object.keys(params).forEach(key => {
+      if (params[key] !== undefined && params[key] !== null) {
+        url.searchParams.append(key, params[key]);
+      }
+    });
+    
+    return this.request(url.pathname + url.search);
+  }
+
+  async post(endpoint, data = {}) {
+    return this.request(endpoint, {
+      method: 'POST',
+      body: JSON.stringify(data)
+    });
+  }
+
+  async put(endpoint, data = {}) {
+    return this.request(endpoint, {
+      method: 'PUT',
+      body: JSON.stringify(data)
+    });
+  }
+
+  async delete(endpoint) {
+    return this.request(endpoint, {
+      method: 'DELETE'
+    });
+  }
+
+  // Product detection
+  async detectProduct(productData) {
+    return this.post('/api/products/detect', {
+      url: productData.url,
+      title: productData.title,
+      price: productData.price,
+      image: productData.image,
+      site: productData.site,
+      timestamp: Date.now()
+    });
+  }
+
+  // Price comparison
+  async comparePrices(productData, preferences = {}) {
+    return this.post('/api/prices/compare', {
+      product: productData,
+      location: preferences.location || 'nairobi',
+      paymentMethods: preferences.paymentMethods || ['mpesa'],
+      minimumSavings: preferences.minimumSavings || 0
+    });
+  }
+
+  // Get deals
+  async getDeals(filters = {}) {
+    return this.get('/api/deals', {
+      location: filters.location,
+      category: filters.category,
+      limit: filters.limit || 20,
+      offset: filters.offset || 0,
+      language: filters.language || 'en'
+    });
+  }
+
+  // Get current price for a product
+  async getCurrentPrice(site, productId) {
+    return this.get('/api/prices/current', {
+      site,
+      productId
+    });
+  }
+
+  // Save product alert
+  async saveProductAlert(alertData) {
+    return this.post('/api/alerts', {
+      productId: alertData.productId,
+      productName: alertData.productName,
+      currentPrice: alertData.currentPrice,
+      targetPrice: alertData.targetPrice,
+      site: alertData.site,
+      userId: alertData.userId || 'anonymous'
+    });
+  }
+
+  // Get product history
+  async getProductHistory(productId, site) {
+    return this.get('/api/products/history', {
+      productId,
+      site,
+      days: 30
+    });
+  }
+
+  // Search products
+  async searchProducts(query, filters = {}) {
+    return this.get('/api/products/search', {
+      q: query,
+      category: filters.category,
+      minPrice: filters.minPrice,
+      maxPrice: filters.maxPrice,
+      location: filters.location,
+      paymentMethods: filters.paymentMethods?.join(','),
+      limit: filters.limit || 20
+    });
+  }
+
+  // Get site health status
+  async getSiteStatus() {
+    return this.get('/api/status');
+  }
+
+  // Report feedback
+  async submitFeedback(feedback) {
+    return this.post('/api/feedback', {
+      type: feedback.type,
+      message: feedback.message,
+      rating: feedback.rating,
+      productUrl: feedback.productUrl,
+      userAgent: navigator.userAgent,
+      timestamp: Date.now()
+    });
+  }
+
+  // Analytics (if enabled)
+  async sendAnalytics(eventData) {
+    return this.post('/api/analytics', {
+      event: eventData.event,
+      properties: eventData.properties,
+      timestamp: Date.now(),
+      sessionId: eventData.sessionId
+    });
+  }
+
+  // Utility methods
+  delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+  }
+
+  // Health check
+  async healthCheck() {
+    try {
+      const response = await this.get('/api/health');
+      return response.success;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  // Check if API is available
+  async isApiAvailable() {
+    try {
+      const response = await fetch(`${this.baseUrl}/api/ping`, {
+        method: 'HEAD',
+        signal: AbortSignal.timeout(5000)
+      });
+      return response.ok;
+    } catch (error) {
+      return false;
+    }
+  }
+}
+
+// Singleton instance for global use
+export const apiClient = new ApiClient();
+ 

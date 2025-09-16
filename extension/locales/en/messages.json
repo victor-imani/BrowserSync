@@ -1,0 +1,263 @@
+{
+  "extensionName": {
+    "message": "Kenya Deal Compass"
+  },
+  "extensionDescription": {
+    "message": "Compare prices across Kenyan e-commerce platforms with M-Pesa support and deal notifications"
+  },
+  "priceComparison": {
+    "message": "Price Comparison"
+  },
+  "productDetected": {
+    "message": "Product Detected"
+  },
+  "noProductDetected": {
+    "message": "No Product Detected"
+  },
+  "noProductMessage": {
+    "message": "Visit a product page on Jumia, Kilimall, or Masoko to see price comparisons."
+  },
+  "checking": {
+    "message": "Checking prices..."
+  },
+  "betterDealFound": {
+    "message": "Better Deal Found!"
+  },
+  "pricesChecked": {
+    "message": "Prices Checked"
+  },
+  "currentPriceCompetitive": {
+    "message": "Current price is competitive"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "at": {
+    "message": "at"
+  },
+  "currentSite": {
+    "message": "Current Site"
+  },
+  "bestPrice": {
+    "message": "Best Price"
+  },
+  "yourSavings": {
+    "message": "Your Savings"
+  },
+  "viewAllPrices": {
+    "message": "View All Prices"
+  },
+  "setPriceAlert": {
+    "message": "Set Price Alert"
+  },
+  "viewBestDeal": {
+    "message": "View Best Deal"
+  },
+  "setAlert": {
+    "message": "Set Alert"
+  },
+  "saveDeal": {
+    "message": "Save Deal"
+  },
+  "recentDeals": {
+    "message": "Recent Deals"
+  },
+  "markAllRead": {
+    "message": "Mark All Read"
+  },
+  "preferences": {
+    "message": "Preferences"
+  },
+  "refresh": {
+    "message": "Refresh"
+  },
+  "alertSaved": {
+    "message": "Price alert saved successfully!"
+  },
+  "dealSaved": {
+    "message": "Deal saved successfully!"
+  },
+  "justNow": {
+    "message": "Just now"
+  },
+  
+  "extensionSettings": {
+    "message": "Extension Settings"
+  },
+  "languageSettings": {
+    "message": "Language Settings / Mipangilio ya Lugha"
+  },
+  "preferredLanguage": {
+    "message": "Preferred Language"
+  },
+  "locationPreferences": {
+    "message": "Location Preferences"
+  },
+  "locationDescription": {
+    "message": "Select your location to filter deals by delivery availability and local offers"
+  },
+  "yourLocation": {
+    "message": "Your Location"
+  },
+  "paymentMethods": {
+    "message": "Payment Method Preferences"
+  },
+  "paymentDescription": {
+    "message": "Choose your preferred payment methods to see relevant deals"
+  },
+  "notificationSettings": {
+    "message": "Notification Settings"
+  },
+  "notificationDescription": {
+    "message": "Customize when and how you receive deal alerts"
+  },
+  "dealAlerts": {
+    "message": "Deal Alerts"
+  },
+  "dealAlertsDescription": {
+    "message": "Get notified about flash sales and special offers"
+  },
+  "priceDropAlerts": {
+    "message": "Price Drop Alerts"
+  },
+  "priceDropDescription": {
+    "message": "Get notified when prices drop for saved products"
+  },
+  "weeklyDeals": {
+    "message": "Weekly Deal Summary"
+  },
+  "weeklyDealsDescription": {
+    "message": "Receive a weekly summary of the best deals"
+  },
+  "comparisonSettings": {
+    "message": "Price Comparison Settings"
+  },
+  "minimumSavings": {
+    "message": "Minimum Savings to Show"
+  },
+  "autoShow": {
+    "message": "Auto-show Price Comparison"
+  },
+  "autoShowDescription": {
+    "message": "Automatically show price comparison overlay on product pages"
+  },
+  "premiumFeatures": {
+    "message": "Premium Features"
+  },
+  "upgradeToPremium": {
+    "message": "Upgrade to Premium"
+  },
+  "historicalPricing": {
+    "message": "Historical price tracking"
+  },
+  "personalizedAlerts": {
+    "message": "Personalized deal alerts"
+  },
+  "advancedFilters": {
+    "message": "Advanced search filters"
+  },
+  "exportReports": {
+    "message": "Export deal reports"
+  },
+  "prioritySupport": {
+    "message": "Priority customer support"
+  },
+  "perMonth": {
+    "message": "/month"
+  },
+  "upgradeNow": {
+    "message": "Upgrade Now"
+  },
+  "dataPrivacy": {
+    "message": "Data & Privacy"
+  },
+  "analytics": {
+    "message": "Usage Analytics"
+  },
+  "analyticsDescription": {
+    "message": "Help improve the extension by sharing anonymous usage data"
+  },
+  "exportData": {
+    "message": "Export My Data"
+  },
+  "clearData": {
+    "message": "Clear All Data"
+  },
+  "saveSettings": {
+    "message": "Save Settings"
+  },
+  "resetDefaults": {
+    "message": "Reset to Defaults"
+  },
+  "version": {
+    "message": "Version 1.0.0"
+  },
+  "privacyPolicy": {
+    "message": "Privacy Policy"
+  },
+  "support": {
+    "message": "Support"
+  },
+  "feedback": {
+    "message": "Feedback"
+  },
+  "confirmReset": {
+    "message": "Are you sure you want to reset all settings to defaults? This cannot be undone."
+  },
+  "confirmClearData": {
+    "message": "Are you sure you want to clear all data? This cannot be undone."
+  },
+  
+  "flashSale": {
+    "message": "Flash Sale"
+  },
+  "priceDrop": {
+    "message": "Price Drop"
+  },
+  "newDeal": {
+    "message": "New Deal"
+  },
+  "limitedTime": {
+    "message": "Limited Time"
+  },
+  "freeDelivery": {
+    "message": "Free Delivery"
+  },
+  "mpesaAvailable": {
+    "message": "M-Pesa Available"
+  },
+  "cardPayment": {
+    "message": "Card Payment"
+  },
+  "limitedStock": {
+    "message": "Limited Stock"
+  },
+  "bestDeal": {
+    "message": "Best Deal"
+  },
+  
+  "error": {
+    "message": "Error"
+  },
+  "success": {
+    "message": "Success"
+  },
+  "loading": {
+    "message": "Loading..."
+  },
+  "retry": {
+    "message": "Retry"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "ok": {
+    "message": "OK"
+  },
+  "yes": {
+    "message": "Yes"
+  },
+  "no": {
+    "message": "No"
+  }
+}

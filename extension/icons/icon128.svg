@@ -1,0 +1,64 @@
+<svg width="128" height="128" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="compass-gradient-128" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff6b35;stop-opacity:1" />
+      <stop offset="25%" style="stop-color:#f7931e;stop-opacity:1" />
+      <stop offset="75%" style="stop-color:#ff6b35;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e85a2b;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="bg-gradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f8f9fa;stop-opacity:1" />
+    </radialGradient>
+    <filter id="shadow-large" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="12" cy="12" r="11.5" fill="url(#bg-gradient)" filter="url(#shadow-large)" stroke="#e5e7eb" stroke-width="0.5"/>
+  
+  <!-- Outer compass ring -->
+  <path d="M12 2L2 7V17L12 22L22 17V7L12 2Z" 
+        stroke="url(#compass-gradient-128)" 
+        stroke-width="3" 
+        stroke-linejoin="round" 
+        fill="none"/>
+  
+  <!-- Inner compass with gradient fill -->
+  <path d="M12 8L8 10V14L12 16L16 14V10L12 8Z" 
+        stroke="url(#compass-gradient-128)" 
+        stroke-width="2.5" 
+        stroke-linejoin="round" 
+        fill="url(#compass-gradient-128)" 
+        fill-opacity="0.4"/>
+  
+  <!-- Center point with glow effect -->
+  <circle cx="12" cy="12" r="2.5" fill="url(#compass-gradient-128)" filter="url(#shadow-large)"/>
+  <circle cx="12" cy="12" r="1.5" fill="white" opacity="0.8"/>
+  
+  <!-- Main direction indicators -->
+  <path d="M12 3L12 5.5M19 12L21 12M12 18.5L12 21M3 12L5 12" 
+        stroke="url(#compass-gradient-128)" 
+        stroke-width="2.5" 
+        stroke-linecap="round"/>
+  
+  <!-- Secondary direction indicators -->
+  <path d="M16.5 7.5L18 6M16.5 16.5L18 18M7.5 7.5L6 6M7.5 16.5L6 18" 
+        stroke="url(#compass-gradient-128)" 
+        stroke-width="2" 
+        stroke-linecap="round" 
+        opacity="0.7"/>
+  
+  <!-- Decorative ring elements -->
+  <circle cx="12" cy="5" r="0.8" fill="url(#compass-gradient-128)" opacity="0.8"/>
+  <circle cx="19" cy="12" r="0.8" fill="url(#compass-gradient-128)" opacity="0.8"/>
+  <circle cx="12" cy="19" r="0.8" fill="url(#compass-gradient-128)" opacity="0.8"/>
+  <circle cx="5" cy="12" r="0.8" fill="url(#compass-gradient-128)" opacity="0.8"/>
+  
+  <!-- Price comparison symbolism (small currency symbols) -->
+  <text x="8.5" y="8" font-family="Arial" font-size="1.2" fill="url(#compass-gradient-128)" opacity="0.6">$</text>
+  <text x="15" y="8" font-family="Arial" font-size="1.2" fill="url(#compass-gradient-128)" opacity="0.6">€</text>
+  <text x="8.5" y="17" font-family="Arial" font-size="1.2" fill="url(#compass-gradient-128)" opacity="0.6">£</text>
+  <text x="15" y="17" font-family="Arial" font-size="1.2" fill="url(#compass-gradient-128)" opacity="0.6">¥</text>
+</svg>
