@@ -56,8 +56,10 @@ export class ScraperService {
   // Extract product data from a URL
   async extractProductData(url, siteName) {
     try {
-      const domain = new URL(url).hostname;
-      const config = this.siteConfigs[domain];
+  const hostname = new URL(url).hostname;
+  // Normalize common subdomains (e.g. www.kilimall.co.ke -> kilimall.co.ke)
+  const domain = hostname.replace(/^www\./i, '');
+  const config = this.siteConfigs[domain];
       
       if (!config) {
         throw new Error(`Unsupported site: ${domain}`);

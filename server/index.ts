@@ -6,12 +6,12 @@ import { setupVite, serveStatic, log } from "./vite";
 const app = express();
 
 // CORS configuration for browser extension and development
+const isDev = process.env.NODE_ENV === 'development' || app.get('env') === 'development';
 app.use(cors({
-  origin: [
-    'chrome-extension://*',  // Allow Chrome extensions
-    'moz-extension://*',     // Allow Firefox extensions
-    'http://localhost:*',    // Allow localhost for development
-    'https://localhost:*'    // Allow https localhost
+  // In development allow any origin (this lets chrome-extension://... requests through)
+  origin: isDev ? true : [
+    'http://localhost:5000',
+    'https://api.dealcompass.co.ke'
   ],
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
@@ -76,11 +76,16 @@ app.use((req, res, next) => {
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
   const port = parseInt(process.env.PORT || '5000', 10);
-  server.listen({
+  // On Windows `reusePort` can cause ENOTSUP errors; enable it only on non-Windows
+  const listenOptions: any = {
     port,
     host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
+  };
+  if (process.platform !== 'win32') {
+    listenOptions.reusePort = true;
+  }
+
+  server.listen(listenOptions, () => {
     log(`serving on port ${port}`);
   });
 })();

@@ -227,8 +227,16 @@ class BackgroundService {
           return [];
         }
 
-        const data = await response.json();
-        return data || [];
+          const data = await response.json();
+          // Server returns { success:true, data:[...] } — return the data array when present
+          if (data && Array.isArray(data.data)) {
+            return data.data;
+          }
+          // If we got an unexpected shape, log a truncated payload for debugging
+          if (data && !Array.isArray(data)) {
+            this.logTruncatedPayload('getActiveDeals unexpected payload', data);
+          }
+          return Array.isArray(data) ? data : [];
       } catch (error) {
         clearTimeout(timeout);
         if (error && error.name === 'AbortError') {
@@ -271,9 +279,24 @@ class BackgroundService {
 
   async checkForNewDeals() {
     try {
-      const deals = await this.getActiveDeals();
+      let deals = await this.getActiveDeals();
       const lastCheck = await this.getLastDealCheck();
-      
+
+      // Defensive: ensure deals is an array. Log unexpected shapes for debugging.
+      if (!Array.isArray(deals)) {
+        console.warn('checkForNewDeals expected deals to be an array, got unexpected shape');
+        this.logTruncatedPayload('checkForNewDeals unexpected deals', deals);
+        // Try to coerce common shapes: { data: [...] } or { deals: [...] }
+        if (deals && Array.isArray(deals.data)) {
+          deals = deals.data;
+        } else if (deals && Array.isArray(deals.deals)) {
+          deals = deals.deals;
+        } else {
+          // Not an array — bail out
+          return;
+        }
+      }
+
       const newDeals = deals.filter(deal => deal.timestamp > lastCheck);
       
       for (const deal of newDeals) {
@@ -436,6 +459,17 @@ class BackgroundService {
     } catch (error) {
       console.error('Failed to cache comparison:', error);
       return false;
+    }
+  }
+
+  // Log a truncated JSON payload for debugging unexpected shapes
+  logTruncatedPayload(label, payload, maxLength = 1000) {
+    try {
+      const json = JSON.stringify(payload);
+      const truncated = json.length > maxLength ? json.slice(0, maxLength) + '...[truncated]' : json;
+      console.warn(`${label}: ${truncated}`);
+    } catch (err) {
+      console.warn(`${label}: <unserializable payload>`);
     }
   }
 

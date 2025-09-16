@@ -54,6 +54,42 @@ class ProductDetector {
     this.init();
   }
 
+  // Safe wrapper around chrome.runtime.sendMessage that retries on transient errors
+  runtimeSendMessageSafe(message, retries = 1, delayMs = 200) {
+    return new Promise((resolve) => {
+      const attempt = (remaining) => {
+        try {
+          chrome.runtime.sendMessage(message, (res) => {
+            if (chrome.runtime.lastError) {
+              const errMsg = chrome.runtime.lastError.message || '';
+              // Retry on transient errors that indicate a restarting background/service worker
+              if (remaining > 0 && (
+                errMsg.includes('Extension context invalidated') ||
+                errMsg.includes('message port closed') ||
+                errMsg.includes('Receiving end does not exist')
+              )) {
+                // wait then retry
+                setTimeout(() => attempt(remaining - 1), delayMs);
+                return;
+              }
+              console.warn('runtime.sendMessage error:', errMsg);
+              resolve(null);
+            } else {
+              resolve(res);
+            }
+          });
+        } catch (err) {
+          if (remaining > 0) {
+            setTimeout(() => attempt(remaining - 1), delayMs);
+          } else {
+            resolve(null);
+          }
+        }
+      };
+      attempt(retries);
+    });
+  }
+
   init() {
     if (this.currentSite) {
       this.detectProduct();
@@ -85,13 +121,9 @@ class ProductDetector {
     const productData = this.extractProductData(config);
     if (!productData) return;
     
-    // Send product data to background script
+    // Send product data to background script using safe wrapper
     try {
-      const response = await chrome.runtime.sendMessage({
-        action: 'detectProduct',
-        data: productData
-      });
-      
+      const response = await this.runtimeSendMessageSafe({ action: 'detectProduct', data: productData }, 2);
       if (response && response.success) {
         this.showComparisonOverlay(response.data);
       }
@@ -270,7 +302,7 @@ class ProductDetector {
     return overlay;
   }
 
-  openPriceAlertDialog(comparisonData) {
+  async openPriceAlertDialog(comparisonData) {
     // Simple price alert dialog
     const targetPrice = prompt(
       `Set price alert for this product.\nCurrent price: KSh ${comparisonData.currentPrice}\n\nAlert me when price drops below (KSh):`,
@@ -278,7 +310,7 @@ class ProductDetector {
     );
 
     if (targetPrice && !isNaN(targetPrice) && parseFloat(targetPrice) > 0) {
-      chrome.runtime.sendMessage({
+      const res = await this.runtimeSendMessageSafe({
         action: 'saveProductAlert',
         productData: {
           id: comparisonData.productId || Date.now().toString(),
@@ -288,12 +320,14 @@ class ProductDetector {
           site: this.currentSite,
           url: window.location.href
         }
-      }).then(() => {
+      }, 2);
+
+      if (res && res.success) {
         alert('Price alert saved! You will be notified when the price drops.');
-      }).catch(error => {
-        console.error('Failed to save price alert:', error);
+      } else {
+        console.error('Failed to save price alert:', res);
         alert('Failed to save price alert. Please try again.');
-      });
+      }
     }
   }
 

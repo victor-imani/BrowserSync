@@ -34,6 +34,6 @@ A production-grade Chrome browser extension for comparing prices across Kenyan e
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/your-repo/kenya-deal-compass.git
+   git clone https://github.com/victor-imani/BrowserSync.git
    cd kenya-deal-compass
    

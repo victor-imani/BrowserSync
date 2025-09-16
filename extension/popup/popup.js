@@ -78,6 +78,63 @@ class PopupController {
     });
   }
 
+  // Safe runtime.sendMessage with a single retry for transient 'message port closed' errors
+  runtimeSendMessage(message, retries = 1, delayMs = 200) {
+    return new Promise((resolve) => {
+      const attempt = (remaining) => {
+        try {
+          chrome.runtime.sendMessage(message, (res) => {
+            if (chrome.runtime.lastError) {
+              const errMsg = chrome.runtime.lastError.message || '';
+              // retry if message port closed (transient service worker lifecycle)
+              if (remaining > 0 && errMsg.includes('message port closed')) {
+                console.debug('runtime.sendMessage transient error, retrying...', errMsg);
+                setTimeout(() => attempt(remaining - 1), delayMs);
+                return;
+              }
+              // otherwise resolve null silently
+              console.debug('runtime.sendMessage error:', errMsg);
+              resolve(null);
+            } else {
+              resolve(res);
+            }
+          });
+        } catch (err) {
+          console.debug('runtime.sendMessage threw:', err && err.message ? err.message : err);
+          if (remaining > 0) {
+            setTimeout(() => attempt(remaining - 1), delayMs);
+          } else {
+            resolve(null);
+          }
+        }
+      };
+
+      attempt(retries);
+    });
+  }
+
+  // Safe tabs.sendMessage that returns null if no content script is available
+  tabSendMessageSafe(tabId, message) {
+    return new Promise((resolve) => {
+      if (!tabId) return resolve(null);
+      try {
+        chrome.tabs.sendMessage(tabId, message, (res) => {
+          if (chrome.runtime.lastError) {
+            const errMsg = chrome.runtime.lastError.message || '';
+            // Most common case: no content script on this page
+            console.debug('tabs.sendMessage error:', errMsg);
+            resolve(null);
+          } else {
+            resolve(res);
+          }
+        });
+      } catch (err) {
+        console.debug('tabs.sendMessage threw:', err && err.message ? err.message : err);
+        resolve(null);
+      }
+    });
+  }
+
   async loadInitialData() {
     try {
       this.showLoading();
@@ -126,21 +183,22 @@ class PopupController {
 
   async loadProductComparison() {
     try {
-      // Send message to content script to detect product
-      const response = await chrome.tabs.sendMessage(this.currentTab.id, {
-        action: 'getProductData'
-      });
+      // Ensure we have a valid tab and supported URL before messaging the content script
+      if (!this.currentTab || !this.currentTab.id || !this.currentTab.url || !this.isSupportedSite(this.currentTab.url)) {
+        this.showNoProductState();
+        return;
+      }
+
+      // Send message to content script to detect product (safe wrapper)
+      const response = await this.tabSendMessageSafe(this.currentTab.id, { action: 'getProductData' });
       
       if (response && response.success && response.data) {
         this.showProductDetected(response.data);
         
-        // Get price comparison
-        const comparisonResponse = await chrome.runtime.sendMessage({
-          action: 'comparePrices',
-          productData: response.data
-        });
-        
-        if (comparisonResponse.success) {
+        // Get price comparison from background (safe with retry)
+        const comparisonResponse = await this.runtimeSendMessage({ action: 'comparePrices', productData: response.data }, 1);
+
+        if (comparisonResponse && comparisonResponse.success) {
           this.comparisonData = comparisonResponse.data;
           this.showComparisonResults(comparisonResponse.data);
         } else {
@@ -157,11 +215,8 @@ class PopupController {
 
   async loadRecentDeals() {
     try {
-      const response = await chrome.runtime.sendMessage({
-        action: 'getDeals'
-      });
-      
-      if (response.success && response.data.length > 0) {
+      const response = await this.runtimeSendMessage({ action: 'getDeals' }, 2);
+      if (response && response.success && Array.isArray(response.data) && response.data.length > 0) {
         this.showRecentDeals(response.data);
       }
     } catch (error) {

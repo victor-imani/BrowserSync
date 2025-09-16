@@ -135,9 +135,7 @@
         </main>
     </div>
 
-    <script src="../utils/storage.js"></script>
-    <script src="../utils/api.js"></script>
-    <script src="../utils/i18n.js"></script>
-    <script src="popup.js"></script>
+    <!-- Load popup as an ES module so it can import other module files -->
+    <script type="module" src="popup.js"></script>
 </body>
 </html>
